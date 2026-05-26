@@ -1,0 +1,36 @@
+<%- include('partials/header', {title: "Edit Task"}) %>
+<%- include('partials/navbar') %>
+
+<div class="container mt-4">
+    <h2>Edit Task</h2>
+
+    <form action="/update/<%= index %>" method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Task Name</label>
+            <input type="text" name="name" value="<%= task.name %>" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Deadline</label>
+            <input type="date" name="deadline" value="<%= task.deadline %>" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Priority Level</label>
+            <select name="priority" class="form-select" required>
+                <option value="">Select Priority</option>
+                <option <%= task.priority === 'High' ? 'selected' : '' %>>High</option>
+                <option <%= task.priority === 'Medium' ? 'selected' : '' %>>Medium</option>
+                <option <%= task.priority === 'Low' ? 'selected' : '' %>>Low</option>
+            </select>
+        </div>
+
+        <div class="text-center">
+            <button class="btn btn-success">Update Task</button>
+        </div>
+
+    </form>
+</div>
+
+<%- include('partials/footer') %>

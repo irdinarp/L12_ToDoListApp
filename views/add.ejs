@@ -1,0 +1,38 @@
+<%- include('partials/header', {title:"Add Task"}) %>
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+  <div class="card p-4 shadow-sm">
+    <h3 class="text-center mb-4">Add New Task</h3>
+
+    <form action="/add" method="POST">
+
+      <div class="mb-3">
+        <label class="form-label">Task Name</label>
+        <input type="text" name="name" class="form-control" placeholder="Enter task name" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Deadline</label>
+        <input type="date" name="deadline" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Priority Level</label>
+        <select name="priority" class="form-select" required>
+          <option value="">Select Priority</option>
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+        </select>
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn-primary">Add Task</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

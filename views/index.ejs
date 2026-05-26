@@ -1,0 +1,51 @@
+<%- include('partials/header', {title:"Home"}) %>
+<%- include('partials/navbar') %>
+
+<div class="container mt-4">
+
+  <!-- ✅ SUCCESS MESSAGE -->
+  <% if (lastAdded) { %>
+    <div class="card border-success mb-4 p-3 shadow-sm">
+      <h5 class="text-success">✔ Task Added Successfully!</h5>
+
+      <p><strong>Task Name:</strong> <%= lastAdded.name %></p>
+      <p><strong>Deadline:</strong> <%= lastAdded.deadline %></p>
+      <p><strong>Priority:</strong> <%= lastAdded.priority %></p>
+    </div>
+  <% } %>
+
+  <!-- ✅ TABLE -->
+  <h4 class="mb-3">All Tasks</h4>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>No.</th>
+        <th>Task Name</th>
+        <th>Deadline</th>
+        <th>Priority</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% tasks.forEach((task, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= task.name %></td>
+          <td><%= task.deadline %></td>
+          <td><span class="badge bg-secondary"><%= task.priority %></span></td>
+          <td>
+            <a href="/edit/<%= index %>" class="btn btn-sm btn-primary me-1">Edit</a>
+            <form method="POST" action="/delete/<%= index %>" style="display:inline;">
+              <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this task?');">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+</div>
+
+<%- include('partials/footer') %>
